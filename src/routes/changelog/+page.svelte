@@ -2,9 +2,11 @@
 	import { pages, site } from '$lib/site';
 	import Link from '$lib/Link.svelte';
 	import Seo from '$lib/Seo.svelte';
+
+	const page = pages.find((p) => p.path === '/changelog/')!;
 </script>
 
-<Seo title={pages[3].title} description={pages[3].description} path={pages[3].path} />
+<Seo title={page.title} description={page.description} path={page.path} />
 
 <h1>更新履歴</h1>
 <p class="lead">各パッケージの CHANGELOG.md へのリンクと、主な変更の要約。</p>

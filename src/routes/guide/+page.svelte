@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { pages, site, vccAddRepoUrl } from '$lib/site';
 	import Contact from '$lib/Contact.svelte';
 	import Link from '$lib/Link.svelte';
@@ -10,6 +11,10 @@
 <h1>導入手順</h1>
 <p class="lead">VCC への登録から Quest 用の設定、アップロードまで。</p>
 
+<div class="note">
+	<p>このページは輝夜・ルルネ・ちゆ用です。りりかは使い方が違うので、<Link href="{base}/ma-rebuild/">ReFrame MA Rebuild のページ</Link>を見てください。</p>
+</div>
+
 <h2>前提</h2>
 <ul>
 	<li>Unity 2022.3 と VRChat Creator Companion (VCC)、VRChat SDK (Avatars 3.7 以上) が入ったアバタープロジェクト。</li>
@@ -20,7 +25,6 @@
 <ol class="steps">
 	<li><Link href={vccAddRepoUrl}>VCC に一覧を追加</Link> を押すか、VCC の Settings → Packages → Add Repository に <code>{site.listingUrl}</code> を入れて追加します。</li>
 	<li>対象プロジェクトの Manage Packages で、使うアバターに合わせて <strong>ReFrame for kaguya</strong> / <strong>ReFrame for rurune</strong> / <strong>ReFrame for Chiyu</strong> のどれかを追加します。共通部分の <strong>ReFrameCore</strong> は依存として自動で入るので、別に選ぶ必要はありません。</li>
-	<li>りりかは <strong>ReFrame MA Rebuild</strong> を追加します。使い方が違うので、このあとの手順ではなく <Link href="https://github.com/illusive-isc/ReFrameMARebuild#readme">ReFrame MA Rebuild の説明</Link> を見てください。</li>
 </ol>
 
 <h2>2. アバターに ReFrame を付ける</h2>

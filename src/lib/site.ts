@@ -96,6 +96,13 @@ export const pages = [
 		title: '更新履歴',
 		description: 'ReFrame の各パッケージの更新履歴と、GitHub の CHANGELOG / Releases へのリンク。',
 		priority: '0.5'
+	},
+	{
+		path: '/ma-rebuild/',
+		title: 'ReFrame MA Rebuild (りりか)',
+		description:
+			'IKUSIA のアバターを Prefab Variant と Modular Avatar の部品で組み直すパッケージ。りりかに対応。使わない服・小物・ギミック・エモートを項目ごとに外せます。導入から部品の外し方までを説明します。',
+		priority: '0.9'
 	}
 ];
 

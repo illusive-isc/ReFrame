@@ -16,12 +16,11 @@
 	const blurbs: Record<string, string> = {
 		'jp.illusive-isc.reframe-kaguya': '輝夜用のパッケージです。',
 		'jp.illusive-isc.reframe-rurune': 'ルルネ用のパッケージです。',
-		'jp.illusive-isc.reframe-chiyu': 'ちゆ (plium) 用のパッケージです。',
-		'jp.illusive-isc.reframe-ma-rebuild': 'IKUSIA のアバターを Modular Avatar の部品で組み直します (現在はりりかに対応)。先にアバターの unitypackage を入れておいてください。'
+		'jp.illusive-isc.reframe-chiyu': 'ちゆ (plium) 用のパッケージです。'
 	};
 	const avatars = $derived(
 		site.packages
-			.filter((p) => 'avatar' in p)
+			.filter((p) => 'avatar' in p && p.id !== 'jp.illusive-isc.reframe-ma-rebuild')
 			.map((p) => ({ ...p, blurb: blurbs[p.id] ?? p.summary, installer: data.installers[p.id] }))
 	);
 	const core = $derived(data.installers['jp.illusive-isc.reframe-core']);
@@ -54,14 +53,18 @@
 			{#if pkg.installer}
 				<p><code>{pkg.installer.file}</code></p>
 				<Link class="button" href={installerUrl(pkg.installer.file)} download>ダウンロード ({pkg.installer.version})</Link>
-				{#if pkg.installer.core}
-					<p class="small">ReFrameCore {pkg.installer.core} も一緒に入ります。</p>
-				{/if}
+				<p class="small">ReFrameCore {pkg.installer.core} も一緒に入ります。</p>
 			{:else}
 				<p>準備中です。</p>
 			{/if}
 		</div>
 	{/each}
+</div>
+
+<div class="card">
+	<h3>りりかを使う方</h3>
+	<p>りりかは別のパッケージ <strong>ReFrame MA Rebuild</strong> で対応しています。ダウンロードと使い方は専用のページにまとめています。</p>
+	<Link class="button secondary" href="{base}/ma-rebuild/">ReFrame MA Rebuild のページへ</Link>
 </div>
 
 <div class="note">

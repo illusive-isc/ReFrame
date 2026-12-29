@@ -41,6 +41,12 @@
 	<p>手動で登録する場合の URL: <code>{site.listingUrl}</code></p>
 </div>
 
+<div class="card">
+	<h3>りりかを使う方</h3>
+	<p>りりかは <strong>ReFrame MA Rebuild</strong> で対応しています。Modular Avatar の部品で組み直してから、使わない部品を外します。</p>
+	<p><Link class="button secondary" href="{base}/ma-rebuild/">ReFrame MA Rebuild のページへ</Link></p>
+</div>
+
 <h2>できること</h2>
 <div class="grid">
 	<div class="card">

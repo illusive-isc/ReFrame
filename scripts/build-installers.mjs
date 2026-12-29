@@ -45,7 +45,9 @@ const coreId = 'jp.illusive-isc.reframe-core';
 const targets = [
 	{ id: 'jp.illusive-isc.reframe-kaguya', avatar: 'kaguya', label: 'ReFrame for kaguya' },
 	{ id: 'jp.illusive-isc.reframe-rurune', avatar: 'rurune', label: 'ReFrame for rurune' },
-	{ id: 'jp.illusive-isc.reframe-chiyu', avatar: 'chiyu', label: 'ReFrame for Chiyu' }
+	{ id: 'jp.illusive-isc.reframe-chiyu', avatar: 'chiyu', label: 'ReFrame for Chiyu' },
+	// Core に依存しないので core: false (Core を一緒に入れない)
+	{ id: 'jp.illusive-isc.reframe-ma-rebuild', avatar: 'MARebuild', label: 'ReFrame MA Rebuild', core: false }
 ];
 
 const compare = (a, b) => {
@@ -94,13 +96,14 @@ for (const target of targets) {
 	const file = `ReFrame_${target.avatar}_${version}.unitypackage`;
 	const configPath = resolve(workDir, `${target.id}.json`);
 	const outPath = resolve(outDir, file);
-	installers[target.id] = { file, version, core: coreVersion };
+	const withCore = target.core !== false;
+	installers[target.id] = withCore ? { file, version, core: coreVersion } : { file, version };
 
 	await writeFile(
 		configPath,
 		JSON.stringify(
 			{
-				vpmDependencies: { [target.id]: `>=${version}`, [coreId]: `>=${coreVersion}` },
+				vpmDependencies: { [target.id]: `>=${version}`, ...(withCore ? { [coreId]: `>=${coreVersion}` } : {}) },
 				// 文字列の配列で書く (オブジェクト形式は headers を付けたいとき用)。
 				vpmRepositories: [listingUrl, ...dependencyListings]
 			},
@@ -112,7 +115,7 @@ for (const target of targets) {
 	await run(process.execPath, [creatorPath, configPath, outPath]);
 
 	const size = (await readFile(outPath)).byteLength;
-	console.log(`${target.label} ${version} (Core ${coreVersion}): ${outPath.slice(root.length + 1)} (${Math.round(size / 1024)}KB)`);
+	console.log(`${target.label} ${version}${withCore ? ` (Core ${coreVersion})` : ''}: ${outPath.slice(root.length + 1)} (${Math.round(size / 1024)}KB)`);
 }
 
 // Core 単体 (アバター用が入っていれば不要。念のための置き場)。

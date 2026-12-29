@@ -16,7 +16,8 @@
 	const blurbs: Record<string, string> = {
 		'jp.illusive-isc.reframe-kaguya': '輝夜用のパッケージです。',
 		'jp.illusive-isc.reframe-rurune': 'ルルネ用のパッケージです。',
-		'jp.illusive-isc.reframe-chiyu': 'ちゆ (plium) 用のパッケージです。'
+		'jp.illusive-isc.reframe-chiyu': 'ちゆ (plium) 用のパッケージです。',
+		'jp.illusive-isc.reframe-ma-rebuild': 'りりか用です。Modular Avatar の部品で組み直します。先にりりかの unitypackage を入れておいてください。'
 	};
 	const avatars = $derived(
 		site.packages
@@ -53,7 +54,9 @@
 			{#if pkg.installer}
 				<p><code>{pkg.installer.file}</code></p>
 				<Link class="button" href={installerUrl(pkg.installer.file)} download>ダウンロード ({pkg.installer.version})</Link>
-				<p class="small">ReFrameCore {pkg.installer.core} も一緒に入ります。</p>
+				{#if pkg.installer.core}
+					<p class="small">ReFrameCore {pkg.installer.core} も一緒に入ります。</p>
+				{/if}
 			{:else}
 				<p>準備中です。</p>
 			{/if}

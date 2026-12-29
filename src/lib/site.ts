@@ -51,6 +51,13 @@ export const site = {
 			repo: 'illusive-isc/ReFrameForChiyu',
 			summary: 'ちゆ (plium) 用のパッケージ。消す対象 (衣装・髪・ギミック類) 及び Quest 対応用の差分設定。',
 			avatar: 'chiyu'
+		},
+		{
+			id: 'jp.illusive-isc.reframe-ma-rebuild',
+			name: 'ReFrame MA Rebuild',
+			repo: 'illusive-isc/ReFrameMARebuild',
+			summary: 'りりかを Prefab Variant と Modular Avatar の部品で組み直すパッケージ。使わない部品を外すと、メニュー・アニメーション・物・パラメーターがまとめて消えます。ReFrameCore は使いません。',
+			avatar: 'ririka'
 		}
 	]
 };
@@ -74,7 +81,7 @@ export const pages = [
 		path: '/packages/',
 		title: 'パッケージ',
 		description:
-			'ReFrameCore / ReFrame for kaguya / ReFrame for rurune / ReFrame for Chiyu の最新版、配布 zip、SHA256、依存パッケージの一覧。',
+			'ReFrameCore / ReFrame for kaguya / ReFrame for rurune / ReFrame for Chiyu / ReFrame MA Rebuild の最新版、配布 zip、SHA256、依存パッケージの一覧。',
 		priority: '0.7'
 	},
 	{

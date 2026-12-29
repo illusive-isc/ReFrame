@@ -56,8 +56,8 @@ export const site = {
 			id: 'jp.illusive-isc.reframe-ma-rebuild',
 			name: 'ReFrame MA Rebuild',
 			repo: 'illusive-isc/ReFrameMARebuild',
-			summary: 'りりかを Prefab Variant と Modular Avatar の部品で組み直すパッケージ。使わない部品を外すと、メニュー・アニメーション・物・パラメーターがまとめて消えます。ReFrameCore は使いません。',
-			avatar: 'ririka'
+			summary: 'IKUSIA のアバターを Prefab Variant と Modular Avatar の部品で組み直すパッケージ (現在はりりかに対応)。使わない部品を外すと、メニュー・アニメーション・物・パラメーターがまとめて消えます。ReFrameCore は使いません。',
+			avatar: 'MARebuild'
 		}
 	]
 };

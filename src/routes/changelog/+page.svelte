@@ -18,7 +18,7 @@
 
 <h2>ReFrame MA Rebuild 1.0.0</h2>
 <ul>
-	<li>最初の版。りりか (v1.0.9) を Prefab Variant と Modular Avatar の部品で組み直します。使わない服・小物・ギミック・エモート・姿勢を、項目ごとに外せます。</li>
+	<li>最初の版。対応アバターはりりか (v1.0.9) です。Prefab Variant と Modular Avatar の部品で組み直します。使わない服・小物・ギミック・エモート・姿勢を、項目ごとに外せます。</li>
 </ul>
 
 <h2>for kaguya 0.5.3</h2>

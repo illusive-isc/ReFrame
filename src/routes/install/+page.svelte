@@ -17,7 +17,7 @@
 		'jp.illusive-isc.reframe-kaguya': '輝夜用のパッケージです。',
 		'jp.illusive-isc.reframe-rurune': 'ルルネ用のパッケージです。',
 		'jp.illusive-isc.reframe-chiyu': 'ちゆ (plium) 用のパッケージです。',
-		'jp.illusive-isc.reframe-ma-rebuild': 'りりか用です。Modular Avatar の部品で組み直します。先にりりかの unitypackage を入れておいてください。'
+		'jp.illusive-isc.reframe-ma-rebuild': 'IKUSIA のアバターを Modular Avatar の部品で組み直します (現在はりりかに対応)。先にアバターの unitypackage を入れておいてください。'
 	};
 	const avatars = $derived(
 		site.packages

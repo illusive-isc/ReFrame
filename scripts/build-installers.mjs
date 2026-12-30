@@ -15,8 +15,30 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { gunzipSync, deflateRawSync } from 'node:zlib';
 
 const run = promisify(execFile);
+
+// gzip の中の名前を、Unity の書き出しと同じ 'archtemp.tar' にする。
+// creator.mjs の出力は名前が空で、日本語のフォルダに置くと Unity で開けないことがある。中身 (tar) は変えない。
+const crcTable = Array.from({ length: 256 }, (_, n) => {
+	let c = n;
+	for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+	return c >>> 0;
+});
+const crc32 = (buf) => {
+	let c = 0xffffffff;
+	for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8);
+	return (c ^ 0xffffffff) >>> 0;
+};
+async function nameGzip(path) {
+	const tar = gunzipSync(await readFile(path));
+	const head = Buffer.concat([Buffer.from([0x1f, 0x8b, 8, 8, 0, 0, 0, 0, 0, 0xff]), Buffer.from('archtemp.tar\0', 'latin1')]);
+	const tail = Buffer.alloc(8);
+	tail.writeUInt32LE(crc32(tar), 0);
+	tail.writeUInt32LE(tar.length >>> 0, 4);
+	await writeFile(path, Buffer.concat([head, deflateRawSync(tar, { level: 9 }), tail]));
+}
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = resolve(root, 'static/install');
 const workDir = resolve(root, '.installer-work');
@@ -113,6 +135,7 @@ for (const target of targets) {
 	);
 
 	await run(process.execPath, [creatorPath, configPath, outPath]);
+	await nameGzip(outPath);
 
 	const size = (await readFile(outPath)).byteLength;
 	console.log(`${target.label} ${version}${withCore ? ` (Core ${coreVersion})` : ''}: ${outPath.slice(root.length + 1)} (${Math.round(size / 1024)}KB)`);
@@ -133,6 +156,7 @@ for (const target of targets) {
 		) + '\n'
 	);
 	await run(process.execPath, [creatorPath, configPath, outPath]);
+	await nameGzip(outPath);
 	console.log(`ReFrameCore ${coreVersion}: ${outPath.slice(root.length + 1)}`);
 }
 

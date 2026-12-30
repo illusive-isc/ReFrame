@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import { installerUrl, pages, site, vccAddRepoUrl } from '$lib/site';
+	import { pages, site, vccAddRepoUrl } from '$lib/site';
 	import Contact from '$lib/Contact.svelte';
 	import Link from '$lib/Link.svelte';
 	import Seo from '$lib/Seo.svelte';
-	import type { PageData } from './$types';
-
-	let { data }: { data: PageData } = $props();
 
 	const page = pages.find((p) => p.path === '/ma-rebuild/')!;
 	const pkg = site.packages.find((p) => p.id === 'jp.illusive-isc.reframe-ma-rebuild')!;
-	const installer = $derived(data.installers[pkg.id]);
+	// アバター用の unitypackage (アバターの設定 + ツール本体のインストーラー)。パッケージ側の .tools/build_avatar_package.py で作り、static/avatar-packages/ に置く。
+	const avatarPackages = [{ label: 'りりか用', file: 'ReFrame_MARebuild_ririka_1.1.0.unitypackage', version: '1.1.0' }];
 </script>
 
 <Seo title={page.title} description={page.description} path={page.path} />
@@ -37,21 +35,21 @@
 <ol class="steps">
 	<li>VCC で作ったアバタープロジェクトに、りりかの unitypackage を入れます。</li>
 	<li>
-		下のファイルを保存し、プロジェクトを Unity で開いた状態で取り込みます。最新版の導入が終わるまで待ちます。
+		下のアバター用のファイルを保存し、プロジェクトを Unity で開いた状態で取り込みます。アバターの設定と、組み直しツールの本体が入ります。導入が終わるまで待ちます。
 	</li>
 </ol>
 
-{#if installer}
-	<p>
-		<Link class="button" href={installerUrl(installer.file)} download>ダウンロード ({installer.version})</Link>
-	</p>
-{:else}
-	<p>準備中です。</p>
-{/if}
+<p>
+	{#each avatarPackages as a (a.file)}
+		<Link class="button" href="{base}/avatar-packages/{a.file}" download>{a.label}をダウンロード ({a.version})</Link>
+	{/each}
+</p>
 
 <p>
-	VCC から入れる場合は、<Link href={vccAddRepoUrl}>VCC に一覧を追加</Link>してから、Manage Packages で
-	<strong>{pkg.name}</strong> を追加します。どちらの方法でも、Modular Avatar と NDMF が一緒に入ります。VRChat SDK は Avatars 3.10.6 以上が必要です。
+	2 体目からも同じです。そのアバター用のファイルを取り込むと、アバターの設定だけが足されます。ツールの本体は、入っていないか古いときだけ入ります。Modular Avatar と NDMF も一緒に入ります。VRChat SDK は Avatars 3.10.6 以上が必要です。
+</p>
+<p class="small">
+	ツールの本体だけなら、VCC からも入れられます (<Link href={vccAddRepoUrl}>VCC に一覧を追加</Link>してから、Manage Packages で <strong>{pkg.name}</strong> を追加)。その場合も、アバターの設定は上のファイルで入れてください。導入には anatawa12 さんの VPMPackageAutoInstaller を使っています。
 </p>
 
 <h2>2. 組み直す</h2>
@@ -69,7 +67,7 @@
 
 <h2>3. 使わない部品を外す</h2>
 <ol class="steps">
-	<li>組み直したプレハブの中の一番上にある <strong>「部品を選んで外す」</strong> を選びます。</li>
+	<li>組み直したプレハブの中 (<code>Playable Layers</code> のすぐ上) にある <strong>「部品を選んで外す」</strong> を選びます。</li>
 	<li>Inspector の一覧で、使わない部品のチェックを外します。部品ごとに、減るパラメーターの使用量が出ます。</li>
 	<li>いつもどおりアップロードします。外した部品はビルドのときに消えます。</li>
 </ol>

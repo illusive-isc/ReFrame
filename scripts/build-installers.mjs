@@ -67,9 +67,9 @@ const coreId = 'jp.illusive-isc.reframe-core';
 const targets = [
 	{ id: 'jp.illusive-isc.reframe-kaguya', avatar: 'kaguya', label: 'ReFrame for kaguya' },
 	{ id: 'jp.illusive-isc.reframe-rurune', avatar: 'rurune', label: 'ReFrame for rurune' },
-	{ id: 'jp.illusive-isc.reframe-chiyu', avatar: 'chiyu', label: 'ReFrame for Chiyu' },
-	// Core に依存しないので core: false (Core を一緒に入れない)
-	{ id: 'jp.illusive-isc.reframe-ma-rebuild', avatar: 'MARebuild', label: 'ReFrame MA Rebuild', core: false }
+	{ id: 'jp.illusive-isc.reframe-chiyu', avatar: 'chiyu', label: 'ReFrame for Chiyu' }
+	// ReFrame MA Rebuild はここでは作らない。アバターの設定を一緒に入れるアバター用の unitypackage を
+	// パッケージ側 (.tools/build_avatar_package.py) で作り、static/avatar-packages/ に置いている。
 ];
 
 const compare = (a, b) => {

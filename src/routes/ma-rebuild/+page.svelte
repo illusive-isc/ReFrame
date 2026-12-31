@@ -52,20 +52,22 @@
 	ツールの本体だけなら、VCC からも入れられます (<Link href={vccAddRepoUrl}>VCC に一覧を追加</Link>してから、Manage Packages で <strong>{pkg.name}</strong> を追加)。その場合も、アバターの設定は上のファイルで入れてください。導入には anatawa12 さんの VPMPackageAutoInstaller を使っています。
 </p>
 
-<h2>2. 組み直す</h2>
+<h2>2. ウィンドウを開く</h2>
 <ol class="steps">
 	<li>導入が終わると、Unity にアバターを選ぶウィンドウが出ます。</li>
-	<li>りりかの左のチェックを入れます。利用規約と特記事項を守れる方は、「選んだ 1 体を作る」を押します。</li>
+	<li>出ないときは、上のメニューの <strong>Tools → ReFrame MA Rebuild → アバターを選んで作る・作り直す</strong> から開けます。あとからも、いつでも開けます。</li>
+</ol>
+
+<h2>3. りりかを選んで作る</h2>
+<ol class="steps">
+	<li>りりかの左のチェックを入れます。</li>
+	<li>利用規約と特記事項を守れる方は、「選んだ 1 体を作る」を押します。</li>
 	<li>元のプレハブの隣に <code>ririka MA Rebuild</code> ができます。これをシーンに置いて使います。元の <code>ririka</code> はそのままです。</li>
 </ol>
 
 <img src="{base}/images/ma-rebuild-window.png" width="520" height="350" alt="アバターを選ぶウィンドウ。りりかにチェックが入り、「選んだ 1 体を作る」のボタンが出ている" />
 
-<p>
-	ウィンドウは <strong>Tools → ReFrame MA Rebuild → アバターを選んで作る・作り直す</strong> からいつでも開けます。
-</p>
-
-<h2>3. 使わない部品を外す</h2>
+<h2>4. 使わない部品を外す</h2>
 <ol class="steps">
 	<li>シーンに置いた <code>ririka MA Rebuild</code> の左の ▶ を押して開きます。</li>
 	<li>
